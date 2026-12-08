@@ -1,0 +1,240 @@
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 19px;
+  background-color: rgba(0, 0, 0, 0.5);
+  /* No React, o pop-up só é renderizado quando está aberto */
+  /* visibility: hidden; */
+  /* opacity: 0; */
+  /* transition: visibility 0s linear 0.3s, opacity 0.3s ease; */
+}
+
+.popup_is-opened {
+  visibility: visible;
+  opacity: 1;
+  transition: visibility 0s linear 0s, opacity 0.3s ease;
+}
+
+.popup_type_image {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.popup__content {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 430px;
+  padding: 34px 36px 37px;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #000;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+}
+
+.popup__content_content_image {
+  width: auto;
+  max-width: 75vw;
+  padding: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.popup__close {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent url("../images/close.svg") center / contain no-repeat;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.popup__close:hover {
+  opacity: 0.6;
+}
+
+.popup__title {
+  margin: 0 0 54px;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.21;
+}
+
+.popup__content_type_confirm {
+  padding-bottom: 34px;
+}
+
+.popup__title_type_confirm {
+  margin-bottom: 38px;
+}
+
+.popup__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.popup__field {
+  position: relative;
+  display: block;
+  margin-bottom: 44px;
+}
+
+.popup__input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 0 13px;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  outline: none;
+  font-size: 14px;
+  line-height: 1.21;
+  color: #000;
+}
+
+.popup__input::placeholder {
+  color: #c4c4c4;
+}
+
+.popup__input:focus {
+  border-bottom-color: #000;
+}
+
+.popup__input_type_error,
+.popup__input_type_error:focus {
+  border-bottom-color: #ff0000;
+}
+
+.popup__error {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  font-size: 12px;
+  line-height: 1.25;
+  color: #ff0000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+.popup__error_visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.popup__button {
+  height: 50px;
+  margin-top: 4px;
+  padding: 0;
+  border: 1px solid #000;
+  border-radius: 2px;
+  background-color: #000;
+  font-size: 18px;
+  line-height: 1.22;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.popup__button:hover {
+  opacity: 0.8;
+}
+
+.popup__button_disabled,
+.popup__button_disabled:hover {
+  border-color: rgba(0, 0, 0, 0.2);
+  background-color: #fff;
+  color: rgba(0, 0, 0, 0.2);
+  opacity: 1;
+  cursor: default;
+}
+
+.popup__image {
+  display: block;
+  max-width: 75vw;
+  max-height: 75vh;
+}
+
+.popup__caption {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.25;
+  color: #fff;
+}
+
+@media screen and (max-width: 619px) {
+  .popup__content {
+    padding: 25px 22px;
+  }
+
+  .popup__close {
+    top: -36px;
+    right: 0;
+    width: 20px;
+    height: 20px;
+  }
+
+  .popup__title {
+    margin-bottom: 60px;
+    font-size: 18px;
+  }
+
+  .popup__field {
+    margin-bottom: 56px;
+  }
+
+  .popup__title_type_confirm {
+    margin-bottom: 40px;
+  }
+
+  .popup__error {
+    font-size: 11px;
+  }
+
+  .popup__button {
+    height: 46px;
+    font-size: 14px;
+  }
+
+  .popup__content_content_image,
+  .popup__image {
+    max-width: 90vw;
+  }
+}
+
+.popup__content_type_tooltip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 36px;
+  text-align: center;
+}
+
+.popup__tooltip-icon {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 32px;
+}
+
+.popup__tooltip-text {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.21;
+}
+
+@media screen and (max-width: 619px) {
+  .popup__content_type_tooltip {
+    padding: 50px 18px;
+  }
+
+  .popup__tooltip-text {
+    font-size: 20px;
+  }
+}

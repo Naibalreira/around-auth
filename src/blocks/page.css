@@ -1,0 +1,20 @@
+.page {
+  min-width: 320px;
+  background-color: #000;
+  color: #fff;
+  font-family: "Inter", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
+}
+
+.page__container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 19px;
+}
+
+@media screen and (max-width: 919px) {
+  .page__container {
+    max-width: 581px;
+  }
+}
